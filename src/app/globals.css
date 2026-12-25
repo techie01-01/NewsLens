@@ -1,0 +1,205 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink-950: #0a0908;
+  --color-ink-900: #111010;
+  --color-ink-850: #161513;
+  --color-ink-800: #1c1a17;
+  --color-ink-750: #221f1b;
+  --color-ink-700: #2a2621;
+  --color-line: #322d26;
+  --color-line-soft: #262219;
+  --color-bone: #f6f2e9;
+  --color-muted: #a79d8c;
+  --color-faint: #736a5c;
+
+  --color-ember: #f2a33c;
+  --color-mint: #5fd3c4;
+  --color-coral: #e5674e;
+  --color-lime: #c6d94f;
+  --color-sky: #8fb8ff;
+  --color-rose: #d98cb3;
+
+  --font-display: "Fraunces", "Iowan Old Style", Georgia, serif;
+  --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+  }
+
+  body {
+    background-color: var(--color-ink-950);
+    color: var(--color-bone);
+    font-family: var(--font-sans);
+    font-feature-settings: "ss01", "cv05";
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection {
+    background: rgba(242, 163, 60, 0.32);
+    color: #fff8ec;
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: #3a342b transparent;
+  }
+
+  *::-webkit-scrollbar {
+    width: 9px;
+    height: 9px;
+  }
+
+  *::-webkit-scrollbar-thumb {
+    background: #3a342b;
+    border-radius: 9999px;
+  }
+
+  *::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  input[type="range"] {
+    -webkit-appearance: none;
+    appearance: none;
+    height: 3px;
+    border-radius: 9999px;
+    background: #322d26;
+    outline: none;
+  }
+
+  input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 15px;
+    height: 15px;
+    border-radius: 9999px;
+    background: var(--color-bone);
+    border: 3px solid var(--color-ink-900);
+    box-shadow: 0 0 0 1px #4a4238;
+    cursor: pointer;
+    transition: transform 0.12s ease;
+  }
+
+  input[type="range"]::-webkit-slider-thumb:hover {
+    transform: scale(1.15);
+  }
+
+  input[type="range"]::-moz-range-thumb {
+    width: 13px;
+    height: 13px;
+    border-radius: 9999px;
+    background: var(--color-bone);
+    border: 2px solid var(--color-ink-900);
+    cursor: pointer;
+  }
+}
+
+@layer components {
+  .panel {
+    background-color: var(--color-ink-900);
+    border: 1px solid var(--color-line);
+    border-radius: 14px;
+  }
+
+  .panel-inset {
+    background-color: var(--color-ink-850);
+    border: 1px solid var(--color-line-soft);
+    border-radius: 10px;
+  }
+
+  .hairline {
+    border-color: var(--color-line);
+  }
+
+  .label-xs {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-faint);
+  }
+
+  .grain {
+    background-image:
+      radial-gradient(circle at 18% -10%, rgba(242, 163, 60, 0.09), transparent 42%),
+      radial-gradient(circle at 88% 0%, rgba(95, 211, 196, 0.07), transparent 38%),
+      linear-gradient(180deg, #0c0b0a 0%, #0a0908 100%);
+  }
+
+  .num {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes slidein {
+  from {
+    opacity: 0;
+    transform: translateX(24px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes sweep {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(320%);
+  }
+}
+
+@keyframes pulsedot {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.35;
+    transform: scale(0.82);
+  }
+}
+
+.animate-rise {
+  animation: rise 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-slidein {
+  animation: slidein 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-sweep {
+  animation: sweep 1.25s linear infinite;
+}
+
+.animate-pulsedot {
+  animation: pulsedot 1.6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-rise,
+  .animate-slidein,
+  .animate-sweep,
+  .animate-pulsedot {
+    animation: none;
+  }
+}
